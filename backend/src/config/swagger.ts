@@ -15,8 +15,8 @@ export const swaggerDocument = {
       description: 'Production Server (luxdecor.id.vn)',
     },
     {
-      url: 'https://furniture-api.n1.tinhgon.xyz/api/v1',
-      description: 'Direct VPS Server',
+      url: 'https://furniture-web-3d1w.onrender.com/api/v1',
+      description: 'Direct Render Server',
     },
     {
       url: 'http://localhost:5000/api/v1',
