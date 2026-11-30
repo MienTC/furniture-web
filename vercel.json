@@ -1,8 +1,21 @@
 {
   "rewrites": [
     {
+      "source": "/api-docs",
+      "destination": "https://furniture-api.n1.tinhgon.xyz/api-docs"
+    },
+    {
+      "source": "/api-docs/:match*",
+      "destination": "https://furniture-api.n1.tinhgon.xyz/api-docs/:match*"
+    },
+    {
+      "source": "/api/:match*",
+      "destination": "https://furniture-api.n1.tinhgon.xyz/api/:match*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
 }
+
