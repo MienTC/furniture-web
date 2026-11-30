@@ -5,6 +5,10 @@
       "destination": "https://furniture-web-3d1w.onrender.com/api-docs"
     },
     {
+      "source": "/api-docs/",
+      "destination": "https://furniture-web-3d1w.onrender.com/api-docs/"
+    },
+    {
       "source": "/api-docs/:match*",
       "destination": "https://furniture-web-3d1w.onrender.com/api-docs/:match*"
     },
