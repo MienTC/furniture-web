@@ -31,7 +31,7 @@ const UBreadcrumb: React.FC<BreadcrumbProps> = ({
       navigate(backUrl);
       return;
     }
-    // Chuyển hướng an toàn về trang tổng quan quản trị thay vì bị đẩy ra màn hình đăng nhập
+    // Fallback to admin root instead of redirecting to login
     navigate('/admin');
   };
 

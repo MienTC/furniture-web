@@ -19,7 +19,7 @@ export class FlashSaleController {
 
       let formatted: any[] = [];
       if (config && Array.isArray(config.product_ids) && config.product_ids.length > 0) {
-        // Luôn nạp thông tin chi tiết sản phẩm kể cả khi Flash Sale đang tắt để Admin xem và chỉnh sửa
+        // Always populate products so admin can edit even when disabled
         const products = await ProductModel.find({
           s_ID: { $in: config.product_ids },
         }).lean();

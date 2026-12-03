@@ -71,7 +71,7 @@ export const FlashSaleConfigForm: React.FC<FlashSaleConfigFormProps> = ({
     }
   }, [initialConfig, reset]);
 
-  // Nạp cache thông tin sản phẩm ban đầu từ initialProducts (nếu có từ flashSaleData)
+  // Hydrate product cache from initialProducts
   useEffect(() => {
     if (initialProducts && initialProducts.length > 0) {
       const map = new Map<string, ProductItem>();

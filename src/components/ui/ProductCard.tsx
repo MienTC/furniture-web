@@ -37,7 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onClick={handleCardClick}
       className="product-card-container group relative bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full border border-stone-200 hover:border-brand-coral/40 cursor-pointer"
     >
-      {/* Tỷ lệ vuông 1:1 giúp ảnh nội thất gọn gàng, không bị kéo cao chiếm diện tích */}
+      {/* 1:1 thumbnail */}
       <div className="relative w-full aspect-square overflow-hidden bg-stone-100">
         <img
           src={product.images[0]}

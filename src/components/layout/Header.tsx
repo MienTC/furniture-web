@@ -78,7 +78,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
-      {/* Top Banner - Tông Bắc Âu Nordic mát mắt, thanh lịch */}
+      {/* Top bar */}
       <div className="bg-[#F4F6F5] text-[#4A5550] text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-[#E5EAE7]">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           <div className="flex items-center gap-4 sm:gap-6 truncate">

@@ -4,7 +4,7 @@ import { RightOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import type { IFShowcaseSection } from '~/types';
 
 export const ShowcaseSection: React.FC<{ showcase?: IFShowcaseSection | null }> = ({ showcase }) => {
-  // 100% dữ liệu động từ Database: Nếu chưa có showcase trong DB hoặc bị tắt, không render khối này
+  // Skip rendering when showcase is disabled or missing
   if (!showcase || (!showcase.imageUrl && !showcase.title)) {
     return null;
   }
@@ -16,7 +16,7 @@ export const ShowcaseSection: React.FC<{ showcase?: IFShowcaseSection | null }> 
 
   return (
     <section className="max-w-7xl mx-auto px-4">
-      {/* Banner phong cách Nordic Warm Sand & Emerald Luxury (Không dùng khối đen/rêu xì tối tăm) */}
+      {/* Showcase banner */}
       <div className="bg-gradient-to-br from-[#F6F1E9] via-[#EFE8DC] to-[#E6DC Flora, #E5DAC8] rounded-3xl overflow-hidden border border-[#E2D7C7] text-[#1A2421] grid grid-cols-1 lg:grid-cols-2 items-center shadow-lg">
         <div className="p-8 sm:p-14 space-y-6">
           {badgeText && (

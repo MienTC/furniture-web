@@ -34,7 +34,7 @@ export const FlashSaleSection: React.FC = () => {
 
   const isExpired = !flashSale?.config?.end_time || new Date(flashSale.config.end_time).getTime() <= Date.now();
 
-  // Chỉ hiển thị khi Admin BẬT Flash Sale, chưa hết hạn, và có sản phẩm được gán
+  // Render only when Flash Sale is active and has products
   if (isLoading || !flashSale?.isActive || isExpired || !flashSale?.products || flashSale.products.length === 0) {
     return null;
   }
@@ -43,7 +43,7 @@ export const FlashSaleSection: React.FC = () => {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Container phong cách Tone sáng ấm cao cấp, hài hòa với tổng thể website */}
+      {/* Flash sale section */}
       <div className="rounded-3xl bg-linear-to-br from-[#F7F9F8] via-[#F2F6F4] to-[#EBF2EE] p-6 sm:p-8 text-stone-900 shadow-md relative overflow-hidden border border-[#2B5A50]/20">
         {/* Subtle warm glow background */}
         <div className="absolute -right-24 -top-24 w-96 h-96 bg-[#2B5A50]/5 rounded-full blur-3xl pointer-events-none" />

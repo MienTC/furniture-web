@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      {/* Footer phong cách Bắc Âu Nordic mát mắt, thanh lịch (Không chói, không vàng ố) */}
+      {/* Footer */}
       <footer className="bg-[#F4F6F5] text-[#4A5550] pt-16 pb-8 border-t border-[#E5EAE7]">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           <div className="lg:col-span-2 space-y-4">

@@ -56,7 +56,7 @@ export const ProductGallery: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
-      {/* Main Image Container: Chuẩn tỷ lệ 1:1 vuông khớp ảnh gốc 2000x2000, tràn viền không bị lọt thỏm */}
+      {/* Main 1:1 image */}
       <div
         className="w-full aspect-square rounded-2xl overflow-hidden bg-[#F4F6F5] border border-[#E5EAE7] shadow-sm relative group cursor-pointer"
         onMouseEnter={() => setIsHovered(true)}

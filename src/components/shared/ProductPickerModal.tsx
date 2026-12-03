@@ -86,7 +86,7 @@ export const ProductPickerModal: React.FC<ProductPickerModalProps> = ({
   const productItems: ProductItem[] = data?.items || [];
   const totalProducts = data?.pagination?.total || 0;
 
-  // Cập nhật thông tin chi tiết của sản phẩm đã chọn khi chúng xuất hiện trong kết quả query
+  // Sync selected product details from latest query results
   useEffect(() => {
     if (productItems.length > 0) {
       setSelectedMap((prev) => {

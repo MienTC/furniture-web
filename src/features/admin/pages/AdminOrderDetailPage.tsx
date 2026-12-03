@@ -43,7 +43,7 @@ export const AdminOrderDetailPage: React.FC = () => {
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
 
-  // Cấu hình thông tin in mặc định từ contactSettings & invoiceSettings đã lưu trong DB
+  // Default print metadata from DB settings
   const mergedCompanyInfo: InvoiceCompanyInfo = useMemo(
     () => ({
       companyName:
@@ -334,13 +334,13 @@ export const AdminOrderDetailPage: React.FC = () => {
             }
           />
 
-          {/* Khối Thông Tin Khách Hàng, Giao Nhận & Trạng Thái (Cho phép sửa toàn bộ) */}
+          {/* Customer & delivery details */}
           <OrderDetailInfoCard
             order={order}
             isEditing={isEditing}
           />
 
-          {/* Bảng Danh Sách Sản Phẩm Đặt Mua (Cho phép thêm/bớt/sửa giá/sửa số lượng) */}
+          {/* Order items table */}
           <OrderDetailItemsTable
             items={isEditing ? editableItems : order.items || []}
             isEditing={isEditing}

@@ -142,10 +142,10 @@ export class PaymentController {
         return res.status(200).json({ success: true, message: 'Missing transaction content or amount' });
       }
 
-      // Trích xuất mã đơn hàng từ nội dung chuyển khoản (Hỗ trợ định dạng ORD... có hoặc không có gạch nối)
+      // Extract order code from transfer description (ORD/LUX/OD prefixes)
       const cleanContent = String(content).toUpperCase();
 
-      // 1. Nhận diện các tiền tố ORD, LUX, OD đi kèm số (ví dụ: ORD525867 hoặc ORD-525867)
+      // Match ORD/LUX/OD prefixes with digits (e.g. ORD525867, ORD-525867)
       const prefixMatch = cleanContent.match(/(?:ORD|LUX|OD)[-_]?([0-9]+)/i);
       const orderDigits = prefixMatch ? prefixMatch[1] : '';
 
@@ -190,7 +190,7 @@ export class PaymentController {
         return res.status(200).json({ success: true, message: 'Order already paid', orderId: order.s_ID });
       }
 
-      // Kiểm tra số tiền chuyển có đủ không (chấp nhận sai lệch <= 1000 đồng làm tròn)
+      // Allow <= 1000 VND rounding tolerance
       const amountDiff = Math.abs(order.total_amount - Number(transferAmount));
       if (amountDiff > 1000 && Number(transferAmount) < order.total_amount) {
         return res.status(200).json({

@@ -96,7 +96,7 @@ export const ProductListPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-      {/* Tiêu đề trang & Breadcrumb: Tinh gọn, sang trọng, không chiếm diện tích */}
+      {/* Header & Breadcrumb */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200/80 pb-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-stone-500 mb-1">
@@ -145,7 +145,7 @@ export const ProductListPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Bố cục 2 cột chính: Sidebar bộ lọc bên trái (1/4) + Lưới sản phẩm bên phải (3/4) */}
+      {/* Sidebar filters & product grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
         {/* Cột trái: Sidebar bộ lọc trên Desktop */}
         <div className="hidden lg:block bg-white p-5 rounded-2xl border border-stone-200 shadow-xs sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto">

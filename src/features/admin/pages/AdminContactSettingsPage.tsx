@@ -41,7 +41,7 @@ export const AdminContactSettingsPage: React.FC = () => {
   }, [contactSettings, form]);
 
   const handleFinish = async (values: ContactSettingsData) => {
-    // Tự động tạo link Zalo từ số điện thoại nếu để trống - không bắt buộc user phải nhập
+    // Auto-generate Zalo link from phone if omitted
     const sanitizedContacts = (values.contacts || []).map((c) => {
       const rawPhone = (c.phone || '').trim();
       const cleanPhone = rawPhone.replace(/\D/g, '');

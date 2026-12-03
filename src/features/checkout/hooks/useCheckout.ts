@@ -14,7 +14,7 @@ export const useCheckout = () => {
 
   return useMutation({
     mutationFn: async ({ items, customerInfo, voucherCode }: CheckoutPayload) => {
-      // Gọi trực tiếp backend API tạo đơn hàng (Dữ liệu động 100%, không fallback local)
+      // Create order via backend API
       const backendOrder = await orderService.createOrderApi(items, customerInfo, voucherCode);
       const effectiveOrderId = backendOrder?.s_order_id || backendOrder?.id;
 

@@ -62,7 +62,7 @@ export const compressImageClient = (
           return;
         }
 
-        // Tạo nền trắng đối với ảnh trong suốt PNG để tránh bị nền đen khi chuyển sang JPEG
+        // Fill white background for transparent PNGs before JPEG conversion
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);

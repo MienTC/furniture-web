@@ -54,7 +54,7 @@ export class AdminController {
         { $group: { _id: '$status', count: { $sum: 1 } } },
       ]);
 
-      // Xây dựng điều kiện lọc thời gian cho biểu đồ doanh thu (mặc định 30 ngày nếu không truyền)
+      // Revenue chart date filter (defaults to last 30 days)
       let revenueDateFilter: any = null;
 
       if (startDate && endDate) {
@@ -522,7 +522,7 @@ export class AdminController {
         query.status = { $in: ['pending', 'processing'] };
       }
 
-      // Đếm số đơn cần xử lý gấp (quá 3 ngày chưa giao: status là pending hoặc processing)
+      // Orders pending/processing for >3 days
       const urgentCount = await OrderModel.countDocuments({
         dt_created: { $lte: threeDaysAgo },
         status: { $in: ['pending', 'processing'] },

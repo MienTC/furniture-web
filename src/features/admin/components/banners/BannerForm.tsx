@@ -142,7 +142,7 @@ export const BannerForm: React.FC = () => {
         )}
       />
 
-      {/* Khối 3: Bộ chọn Đích đến liên kết thông minh 1-Click (Không bắt nhớ hay gõ tay URL) */}
+      {/* Target URL selector */}
       <Controller
         name="link_url"
         control={control}
