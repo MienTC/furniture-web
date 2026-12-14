@@ -1017,8 +1017,52 @@ export class AdminController {
    */
   static async getCategories(req: AuthRequest, res: Response): Promise<any> {
     try {
-      const categories = await CategoryModel.find().sort({ dt_create: -1 });
-      return sendSuccess(res, 'Lấy danh mục thành công', categories);
+      const categories = await CategoryModel.find().sort({ sort_order: 1, dt_create: -1 }).lean();
+
+      const enriched = await Promise.all(
+        categories.map(async (cat: any) => {
+          let displayImage = cat.image_url || '';
+          if (!displayImage) {
+            const targetIds = new Set<string>([cat.s_ID, cat.slug]);
+            let added = true;
+            while (added) {
+              added = false;
+              for (const c of categories as any[]) {
+                if (c.s_parent_category_id && targetIds.has(c.s_parent_category_id)) {
+                  if (!targetIds.has(c.s_ID) || !targetIds.has(c.slug)) {
+                    targetIds.add(c.s_ID);
+                    targetIds.add(c.slug);
+                    added = true;
+                  }
+                }
+              }
+            }
+
+            const firstProduct = await ProductModel.findOne({
+              category_id: { $in: Array.from(targetIds) },
+              is_active: true,
+            }).lean();
+            if (firstProduct) {
+              const primaryImg = await ProductImageModel.findOne({
+                s_product_ID: firstProduct.s_ID,
+              })
+                .sort({ is_primary: -1, sort_order: 1 })
+                .lean();
+              if (primaryImg?.image_url) {
+                displayImage = primaryImg.image_url;
+              }
+            }
+          }
+
+          return {
+            ...cat,
+            image_url: displayImage,
+            sort_order: cat.sort_order ?? 0,
+          };
+        })
+      );
+
+      return sendSuccess(res, 'Lấy danh mục thành công', enriched);
     } catch (e: any) {
       return sendError(res, e.message, 500);
     }
@@ -1026,7 +1070,7 @@ export class AdminController {
 
   static async createCategory(req: AuthRequest, res: Response): Promise<any> {
     try {
-      const { name, description, image_url } = req.body;
+      const { name, description, image_url, sort_order } = req.body;
       const s_ID = generateId('cat');
       const slug = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '-') + '-' + Date.now();
       const cat = new CategoryModel({
@@ -1035,6 +1079,7 @@ export class AdminController {
         slug,
         description: description || '',
         image_url: image_url || '',
+        sort_order: Number(sort_order) || 0,
         is_active: true,
       });
       await cat.save();
@@ -1047,7 +1092,7 @@ export class AdminController {
   static async updateCategory(req: AuthRequest, res: Response): Promise<any> {
     try {
       const { id } = req.params;
-      const { name, description, image_url } = req.body;
+      const { name, description, image_url, sort_order } = req.body;
       const cat = await CategoryModel.findOne({ s_ID: id });
       if (!cat) return sendError(res, 'Không tìm thấy danh mục', 404);
       if (name) {
@@ -1056,6 +1101,7 @@ export class AdminController {
       }
       if (description !== undefined) cat.description = description;
       if (image_url !== undefined) cat.image_url = image_url;
+      if (sort_order !== undefined) cat.sort_order = Number(sort_order) || 0;
       await cat.save();
       return sendSuccess(res, 'Cập nhật danh mục thành công', cat);
     } catch (e: any) {

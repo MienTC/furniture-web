@@ -106,6 +106,17 @@ export const AdminCategoriesPage: React.FC = () => {
       ),
     },
     {
+      title: 'Thứ Tự',
+      dataIndex: 'sort_order',
+      width: 90,
+      align: 'center' as const,
+      render: (order: number) => (
+        <span className="inline-flex items-center justify-center min-w-7 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-semibold text-xs">
+          {order ?? 0}
+        </span>
+      ),
+    },
+    {
       title: 'Mô Tả',
       dataIndex: 'description',
       render: (desc: string) => (

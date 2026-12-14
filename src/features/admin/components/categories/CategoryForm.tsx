@@ -1,5 +1,5 @@
 import React from 'react';
-import { Input } from 'antd';
+import { Input, InputNumber } from 'antd';
 import { Controller, useFormContext } from 'react-hook-form';
 import UWrapperInput from '~/components/ui/uwrapper-input';
 import UImageUpload from '~/components/ui/uimage-upload';
@@ -15,13 +15,13 @@ export const CategoryForm: React.FC = () => {
     <div className="py-2 font-sans">
       <div className="flex flex-col sm:flex-row gap-5 items-start">
         {/* Ảnh đại diện bên trái */}
-        <div className="flex-none flex flex-col items-center">
+        <div className="w-full sm:w-52 shrink-0">
           <Controller
             name="image_url"
             control={control}
             render={({ field: { onChange, value } }) => (
               <UWrapperInput label="Hình ảnh danh mục" help="Tỷ lệ 1:1 rõ nét">
-                <UImageUpload value={value || null} onChange={(v) => onChange(v || '')} className="!w-32 !h-32" />
+                <UImageUpload value={value || null} onChange={(v) => onChange(v || '')} />
               </UWrapperInput>
             )}
           />
@@ -41,6 +41,25 @@ export const CategoryForm: React.FC = () => {
                   placeholder="Nhập tên danh mục (ví dụ: Sofa & Ghế, Bàn Ăn...)"
                   className="!rounded-lg !py-1.5"
                   status={errors.name ? 'error' : undefined}
+                />
+              </UWrapperInput>
+            )}
+          />
+
+          <Controller
+            name="sort_order"
+            control={control}
+            render={({ field }) => (
+              <UWrapperInput
+                label="Thứ tự hiển thị"
+                help="Số nhỏ hiển thị trước trên trang chủ (1, 2, 3...)"
+              >
+                <InputNumber
+                  min={0}
+                  value={field.value ?? 0}
+                  onChange={(val) => field.onChange(val ?? 0)}
+                  placeholder="0"
+                  className="!w-full !rounded-lg"
                 />
               </UWrapperInput>
             )}

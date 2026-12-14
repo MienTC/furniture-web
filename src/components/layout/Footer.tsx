@@ -150,10 +150,6 @@ export const Footer: React.FC = () => {
           <p>© 2026 {APP_NAME}. Bản quyền thuộc về LuxDecor Furniture Team.</p>
           <div className="flex items-center gap-4 text-xs">
             <Link to="/orders" className="hover:text-brand-coral transition-colors">Tra cứu đơn hàng</Link>
-            <span className="text-gray-300">•</span>
-            <Link to="/admin/login" className="hover:text-brand-coral text-stone-500 font-semibold transition-colors flex items-center gap-1">
-              <span>🔐</span> Cổng Quản Trị (Admin)
-            </Link>
           </div>
         </div>
       </footer>

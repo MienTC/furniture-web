@@ -11,12 +11,12 @@ import {
 } from 'antd';
 import {
   SaveOutlined,
-  CopyOutlined,
   CheckCircleOutlined,
   BankOutlined,
 } from '@ant-design/icons';
 import { toast } from 'react-toastify';
 import UBreadcrumb from '~/components/ui/ubreadcrumb';
+import UButtonCopy from '~/components/ui/ubutton-copy';
 import { useAdminPaymentSettings } from '~/features/admin/hooks';
 import { APP_ENV } from '~/common/com-env';
 
@@ -201,23 +201,14 @@ export const AdminPaymentSettingsPage: React.FC = () => {
                       ? `${APP_ENV.apiUrl}/payment/sepay/webhook`
                       : `${window.location.origin.replace(':5173', ':5000')}/api/v1/payment/sepay/webhook`;
                     return (
-                      <div className="flex gap-2">
+                      <div className="flex items-center gap-1.5">
                         <Input
                           readOnly
                           value={webhookUrl}
                           className="!rounded-lg font-mono text-xs !bg-white !w-full"
                           style={{ width: '100%' }}
                         />
-                        <Button
-                          icon={<CopyOutlined />}
-                          onClick={() => {
-                            navigator.clipboard.writeText(webhookUrl);
-                            toast.success('Đã sao chép link SePay Webhook!');
-                          }}
-                          className="cursor-pointer"
-                        >
-                          Copy
-                        </Button>
+                        <UButtonCopy copyValue={webhookUrl} size={18} />
                       </div>
                     );
                   })()}

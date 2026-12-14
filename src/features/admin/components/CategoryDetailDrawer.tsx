@@ -6,7 +6,6 @@ import {
   Space,
   Empty,
   Tag,
-  Popconfirm,
   message,
 } from 'antd';
 import {
@@ -18,6 +17,7 @@ import {
 import { useAdminProducts } from '~/features/admin/hooks';
 import { formatVND } from '~/common/utils/formatters';
 import UBadge from '~/components/ui/ubadge';
+import UAlertDialog from '~/components/ui/ualert-dialog';
 import { ProductModal } from '~/features/admin/components/products';
 import SelectProductsModal from './SelectProductsModal';
 import type { AdminProductDto } from '~/types';
@@ -168,21 +168,14 @@ export const CategoryDetailDrawer: React.FC<CategoryDetailDrawerProps> = ({
             onClick={() => handleOpenEditProduct(record)}
             title="Chỉnh sửa sản phẩm"
           />
-          <Popconfirm
-            title="Gỡ sản phẩm này khỏi danh mục?"
+          <UAlertDialog
+            title="Gỡ sản phẩm khỏi danh mục?"
+            description="Sản phẩm sẽ không còn thuộc danh mục này (không xóa sản phẩm khỏi hệ thống)."
             okText="Gỡ"
-            cancelText="Hủy"
-            okButtonProps={{ danger: true }}
-            onConfirm={() => handleRemoveSingle(record.id || record.s_ID)}
-          >
-            <Button
-              size="small"
-              type="text"
-              danger
-              icon={<DeleteOutlined style={{ fontSize: 15 }} />}
-              title="Gỡ khỏi danh mục"
-            />
-          </Popconfirm>
+            onDelete={() => handleRemoveSingle(record.id || record.s_ID)}
+            iconChildren={<DeleteOutlined style={{ fontSize: 15, color: '#ef4444' }} />}
+            titleTooltip="Gỡ khỏi danh mục"
+          />
         </Space>
       ),
     },
@@ -264,23 +257,17 @@ export const CategoryDetailDrawer: React.FC<CategoryDetailDrawerProps> = ({
               </div>
 
               {selectedRowKeys.length > 0 && (
-                <Popconfirm
-                  title={`Xác nhận gỡ ${selectedRowKeys.length} sản phẩm đã chọn khỏi danh mục?`}
-                  okText="Xóa tất cả đã chọn"
-                  cancelText="Hủy"
-                  okButtonProps={{ danger: true }}
-                  onConfirm={handleRemoveMultiple}
+                <UAlertDialog
+                  title={`Gỡ ${selectedRowKeys.length} sản phẩm đã chọn?`}
+                  description="Các sản phẩm đã chọn sẽ được gỡ khỏi danh mục này."
+                  okText="Gỡ tất cả đã chọn"
+                  onDelete={handleRemoveMultiple}
+                  loading={isRemoving}
+                  iconChildren={<DeleteOutlined />}
+                  buttonProps={{ size: 'small', danger: true, type: 'primary' }}
                 >
-                  <Button
-                    size="small"
-                    danger
-                    type="primary"
-                    icon={<DeleteOutlined />}
-                    loading={isRemoving}
-                  >
-                    Gỡ {selectedRowKeys.length} sản phẩm đã chọn
-                  </Button>
-                </Popconfirm>
+                  Gỡ {selectedRowKeys.length} sản phẩm đã chọn
+                </UAlertDialog>
               )}
             </div>
 

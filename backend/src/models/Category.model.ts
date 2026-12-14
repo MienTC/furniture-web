@@ -42,6 +42,10 @@ const CategorySchema = new Schema<ICategoryDocument>(
       type: Boolean,
       default: true,
     },
+    sort_order: {
+      type: Number,
+      default: 0,
+    },
     item_count: {
       type: Number,
       default: 0,

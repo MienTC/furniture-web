@@ -24,6 +24,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
       name: '',
       description: '',
       image_url: '',
+      sort_order: 0,
     },
   });
 
@@ -34,12 +35,14 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
           name: initialData.s_Name || initialData.name || '',
           description: initialData.description || '',
           image_url: initialData.image_url || '',
+          sort_order: initialData.sort_order ?? 0,
         });
       } else {
         formMethods.reset({
           name: '',
           description: '',
           image_url: '',
+          sort_order: 0,
         });
       }
     }
@@ -55,6 +58,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
       name: values.name.trim(),
       description: values.description?.trim() || '',
       image_url: values.image_url || '',
+      sort_order: Number(values.sort_order) || 0,
     });
   };
 
@@ -69,7 +73,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
       onCancel={handleClose}
       centered
       destroyOnHidden
-      width={560}
+      width={640}
       footer={null}
     >
       <FormProvider {...formMethods}>

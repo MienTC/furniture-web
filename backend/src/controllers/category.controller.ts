@@ -12,7 +12,9 @@ export class CategoryController {
    */
   static async getCategories(_req: Request, res: Response): Promise<any> {
     try {
-      const categories = await CategoryModel.find({ is_active: true }).lean();
+      const categories = await CategoryModel.find({ is_active: true })
+        .sort({ sort_order: 1, dt_create: 1 })
+        .lean();
 
       // Recalculate item count for accuracy including all descendant categories
       const categoriesWithCount = await Promise.all(
@@ -61,6 +63,7 @@ export class CategoryController {
             slug: cat.slug,
             description: cat.description,
             image: catImage || '',
+            sortOrder: (cat as any).sort_order ?? 0,
             itemCount: count,
           };
         })

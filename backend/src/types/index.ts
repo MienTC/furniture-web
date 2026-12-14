@@ -90,6 +90,7 @@ export interface ICategory {
   description?: string;
   image_url?: string;
   is_active: boolean;
+  sort_order?: number;
   item_count?: number;
   dt_create: Date;
   dt_edit: Date;
