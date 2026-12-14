@@ -108,12 +108,17 @@ export class ProductController {
         conditions.push({ s_ID: { $in: idList } });
       }
 
-      // Keyword search
+      // Keyword search (tìm theo tên sản phẩm, danh mục hoặc mã SP; tránh quét description gây nhiễu kết quả)
       if (search) {
-        const regex = new RegExp(String(search).trim(), 'i');
-        conditions.push({
-          $or: [{ s_Name: regex }, { description: regex }, { material: regex }],
-        });
+        const escaped = String(search)
+          .trim()
+          .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (escaped) {
+          const regex = new RegExp(escaped, 'i');
+          conditions.push({
+            $or: [{ s_Name: regex }, { category_name: regex }, { s_ID: regex }],
+          });
+        }
       }
 
       // Price range

@@ -9,13 +9,15 @@ const RootNavItem: React.FC<{ root: Category; allCategories: Category[] }> = ({
   allCategories,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const lv2List = allCategories.filter((c) => c.parentId === root.id);
+  const matchesParent = (c: Category, parent: Category) =>
+    c.parentId === parent.id || (Boolean(parent.s_ID) && c.parentId === parent.s_ID);
+  const lv2List = allCategories.filter((c) => matchesParent(c, root));
   const [activeLv2Id, setActiveLv2Id] = useState<string | null>(null);
 
   // Current active Level 2 item (default to first)
   const currentLv2 = lv2List.find((c) => c.id === activeLv2Id) || lv2List[0];
   const lv3List = currentLv2
-    ? allCategories.filter((c) => c.parentId === currentLv2.id)
+    ? allCategories.filter((c) => matchesParent(c, currentLv2))
     : [];
 
   return (
@@ -50,7 +52,7 @@ const RootNavItem: React.FC<{ root: Category; allCategories: Category[] }> = ({
           {/* Left panel: Level 2 items */}
           <div className="w-56 p-2 bg-[#F8FAF9] border-r border-[#E5EAE7] flex flex-col gap-1">
             {lv2List.map((lv2) => {
-              const hasLv3 = allCategories.some((c) => c.parentId === lv2.id);
+              const hasLv3 = allCategories.some((c) => matchesParent(c, lv2));
               const isActive = currentLv2?.id === lv2.id;
 
               return (
@@ -126,8 +128,8 @@ export const CategoryNav: React.FC = () => {
   return (
     <nav className="hidden md:block bg-white border-t border-stone-200/80 shadow-2xs relative z-30 font-sans">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-4 text-xs font-semibold">
-        <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide py-0.5">
-          <ul className="flex items-center gap-1 list-none m-0 p-0">
+        <div className="flex-1 min-w-0 py-0.5">
+          <ul className="flex flex-wrap items-center gap-1 list-none m-0 p-0">
             <li className="shrink-0">
               <Link
                 to="/products"

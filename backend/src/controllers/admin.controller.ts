@@ -216,7 +216,31 @@ export class AdminController {
         ];
       }
       if (categoryId) {
-        query.category_id = categoryId;
+        const catStr = String(categoryId).trim();
+        const allCats = await CategoryModel.find().lean();
+        const targetCat = allCats.find(
+          (c: any) => c.s_ID === catStr || c.slug === catStr
+        );
+
+        if (targetCat) {
+          const targetIds = new Set<string>([targetCat.s_ID, targetCat.slug]);
+          let added = true;
+          while (added) {
+            added = false;
+            for (const c of allCats as any[]) {
+              if (c.s_parent_category_id && targetIds.has(c.s_parent_category_id)) {
+                if (!targetIds.has(c.s_ID) || !targetIds.has(c.slug)) {
+                  targetIds.add(c.s_ID);
+                  targetIds.add(c.slug);
+                  added = true;
+                }
+              }
+            }
+          }
+          query.category_id = { $in: Array.from(targetIds) };
+        } else {
+          query.category_id = catStr;
+        }
       }
 
       const total = await ProductModel.countDocuments(query);
