@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { adminService } from '~/services/v1/admin.service';
 import { ADMIN_QUERY_KEYS } from '~/common/admin-query-key';
+import { QUERY_KEYS } from '~/common/com-query-key';
 import type { AdminBannerDto } from '~/types/admin.type';
 
 export const useAdminBanners = () => {
@@ -12,11 +13,21 @@ export const useAdminBanners = () => {
     queryFn: () => adminService.getBanners(),
   });
 
+  const invalidateBannerQueries = () => {
+    [
+      [ADMIN_QUERY_KEYS.banners.list],
+      [QUERY_KEYS.banner.list],
+      [QUERY_KEYS.trustBar.list],
+      [QUERY_KEYS.showcase.detail],
+      ['promoImg4'],
+    ].forEach((queryKey) => queryClient.invalidateQueries({ queryKey }));
+  };
+
   const { mutateAsync: createBanner, isPending: isCreating } = useMutation({
     mutationFn: (payload: AdminBannerDto) => adminService.createBanner(payload),
     onSuccess: () => {
       toast.success('Tạo banner mới thành công');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.banners.list] });
+      invalidateBannerQueries();
     },
     onError: (e: any) => {
       toast.error(e?.response?.data?.message || e?.message);
@@ -27,7 +38,7 @@ export const useAdminBanners = () => {
     mutationFn: ({ id, payload }: { id: string; payload: any }) => adminService.updateBanner(id, payload),
     onSuccess: () => {
       toast.success('Cập nhật banner thành công');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.banners.list] });
+      invalidateBannerQueries();
     },
     onError: (e: any) => {
       toast.error(e?.response?.data?.message || e?.message);
@@ -38,7 +49,7 @@ export const useAdminBanners = () => {
     mutationFn: (id: string) => adminService.deleteBanner(id),
     onSuccess: () => {
       toast.success('Đã xóa banner');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.banners.list] });
+      invalidateBannerQueries();
     },
     onError: (e: any) => {
       toast.error(e?.response?.data?.message || e?.message);

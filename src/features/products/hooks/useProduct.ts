@@ -10,7 +10,6 @@ export function useProducts(params?: ProductFilterParams) {
   const { data, isLoading, refetch } = useQuery({
     queryKey: [QUERY_KEYS.product.list, params],
     queryFn: () => productService.fetchProducts(params),
-    staleTime: 5 * 60 * 1000,
   });
 
   return {
@@ -29,7 +28,6 @@ export function useProductDetail(slug: string) {
     queryKey: [QUERY_KEYS.product.detail, slug],
     queryFn: () => productService.fetchProductBySlug(slug),
     enabled: Boolean(slug),
-    staleTime: 5 * 60 * 1000,
   });
 
   const { mutateAsync: updateProduct, isPending: isUpdating } = useMutation({

@@ -8,7 +8,6 @@ export function useCategories() {
   const { data, isLoading, refetch } = useQuery({
     queryKey: [QUERY_KEYS.category.list],
     queryFn: () => productService.fetchCategories(),
-    staleTime: 10 * 60 * 1000,
   });
 
   return {

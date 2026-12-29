@@ -8,7 +8,6 @@ export function useVouchers() {
   const { data, isLoading } = useQuery({
     queryKey: [QUERY_KEYS.voucher.list],
     queryFn: () => voucherService.fetchVouchers(),
-    staleTime: 5 * 60 * 1000,
   });
   return { vouchers: data ?? [], isVouchersLoading: isLoading };
 }

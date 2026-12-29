@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { adminService } from '~/services/v1/admin.service';
 import { ADMIN_QUERY_KEYS } from '~/common/admin-query-key';
+import { QUERY_KEYS } from '~/common/com-query-key';
 
 import type { AdminOrderQueryParams, AdminCreateOrderPayload } from '~/types';
 
@@ -21,11 +22,23 @@ export const useAdminOrders = (params?: AdminOrderQueryParams) => {
     queryFn: () => adminService.getOrders(params),
   });
 
+  const invalidateOrderQueries = () => {
+    [
+      [ADMIN_QUERY_KEYS.orders.list],
+      ['admin', 'orders'],
+      [ADMIN_QUERY_KEYS.stats],
+      [QUERY_KEYS.order.list],
+      [QUERY_KEYS.order.detail],
+      ['myOrders'],
+      ['orderDetail'],
+    ].forEach((queryKey) => queryClient.invalidateQueries({ queryKey }));
+  };
+
   const { mutateAsync: createOrder, isPending: isCreatingOrder } = useMutation({
     mutationFn: (orderData: AdminCreateOrderPayload) => adminService.createOrder(orderData),
     onSuccess: () => {
       toast.success('Đã tạo đơn hàng mới thành công');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.orders.list] });
+      invalidateOrderQueries();
     },
     onError: (err: any) => {
       toast.error(err?.response?.data?.message || err?.message);
@@ -37,7 +50,7 @@ export const useAdminOrders = (params?: AdminOrderQueryParams) => {
       adminService.updateOrderStatus(id, status),
     onSuccess: () => {
       toast.success('Đã cập nhật trạng thái đơn hàng thành công');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.orders.list] });
+      invalidateOrderQueries();
     },
     onError: (err: any) => {
       toast.error(err?.response?.data?.message || err?.message);
@@ -49,8 +62,7 @@ export const useAdminOrders = (params?: AdminOrderQueryParams) => {
       adminService.updateOrder(id, data),
     onSuccess: () => {
       toast.success('Cập nhật chi tiết đơn hàng thành công');
-      queryClient.invalidateQueries({ queryKey: [ADMIN_QUERY_KEYS.orders.list] });
-      queryClient.invalidateQueries({ queryKey: ['admin', 'orders'] });
+      invalidateOrderQueries();
     },
     onError: (err: any) => {
       toast.error(err?.response?.data?.message || err?.message);
