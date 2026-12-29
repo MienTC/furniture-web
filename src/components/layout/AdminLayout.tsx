@@ -39,6 +39,7 @@ export const AdminLayout: React.FC = () => {
     }
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
@@ -110,31 +111,13 @@ export const AdminLayout: React.FC = () => {
   ];
 
   const handleLogout = () => {
-    Modal.confirm({
-      title: 'Xác nhận đăng xuất quản trị',
-      icon: <IconShieldLock className="text-amber-600 size-6 mr-2" />,
-      content: (
-        <div className="text-xs text-stone-600 pt-1 space-y-1 font-sans">
-          <p>Bạn có chắc chắn muốn đăng xuất khỏi hệ thống Quản trị LuxDecor?</p>
-          <p className="text-stone-400">Phiên làm việc hiện tại của bạn sẽ kết thúc an toàn.</p>
-        </div>
-      ),
-      okText: 'Đăng xuất',
-      cancelText: 'Ở lại',
-      okButtonProps: {
-        danger: true,
-        className: '!bg-rose-600 hover:!bg-rose-700 !font-semibold !rounded-lg',
-      },
-      cancelButtonProps: {
-        className: '!rounded-lg',
-      },
-      centered: true,
-      onOk: () => {
-        logoutAdmin();
-        toast.info('Đã đăng xuất khỏi trang Quản trị');
-        navigate('/admin/login', { replace: true });
-      },
-    });
+    setLogoutModalOpen(true);
+  };
+
+  const confirmLogout = () => {
+    setLogoutModalOpen(false);
+    logoutAdmin();
+    navigate('/admin/login', { replace: true });
   };
 
   const profileContent = (
@@ -364,6 +347,33 @@ export const AdminLayout: React.FC = () => {
           <Outlet />
         </main>
       </div>
+
+      <Modal
+        open={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onOk={confirmLogout}
+        title={
+          <div className="flex items-center gap-2 font-sans">
+            <IconShieldLock className="text-amber-600 size-5" />
+            <span>Xác nhận đăng xuất quản trị</span>
+          </div>
+        }
+        okText="Đăng xuất"
+        cancelText="Ở lại"
+        okButtonProps={{
+          danger: true,
+          className: '!bg-rose-600 hover:!bg-rose-700 !font-semibold !rounded-lg cursor-pointer',
+        }}
+        cancelButtonProps={{
+          className: '!rounded-lg cursor-pointer',
+        }}
+        centered
+      >
+        <div className="text-xs text-stone-600 pt-1 space-y-1 font-sans">
+          <p>Bạn có chắc chắn muốn đăng xuất khỏi hệ thống Quản trị LuxDecor?</p>
+          <p className="text-stone-400">Phiên làm việc hiện tại của bạn sẽ kết thúc an toàn.</p>
+        </div>
+      </Modal>
     </div>
   );
 };

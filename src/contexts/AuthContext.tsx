@@ -148,8 +148,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     toast.warning('Vui lòng nhập tên đăng nhập và mật khẩu chính xác');
   };
 
-  const logout = async () => {
-    await authService.logout().catch(() => {});
+  const logout = () => {
+    authService.logout().catch(() => {});
     localStorage.removeItem('luxdecor_access_token');
     localStorage.removeItem('luxdecor_refresh_token');
     setUser(null);
@@ -157,12 +157,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     toast.info('Đã đăng xuất tài khoản');
   };
 
-  const logoutAdmin = async () => {
+  const logoutAdmin = () => {
     localStorage.removeItem('luxdecor_admin_token');
     localStorage.removeItem('luxdecor_admin_refresh_token');
     localStorage.removeItem('luxdecor_admin_user');
     setAdminUser(null);
-    toast.info('Đã đăng xuất tài trị viên');
+    toast.info('Đã đăng xuất quản trị viên');
   };
 
   return (
@@ -176,7 +176,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         register,
         logout,
         logoutAdmin,
-        isAdmin: !!adminUser || user?.role === 'admin',
+        isAdmin: user?.role === 'admin',
         isInitializing,
       }}
     >

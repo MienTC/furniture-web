@@ -10,7 +10,6 @@ import {
   IconMail,
   IconLock,
   IconArrowLeft,
-  IconSparkles,
 } from '@tabler/icons-react';
 import { useAuth } from '~/contexts/AuthContext';
 
@@ -34,7 +33,6 @@ export const AdminLoginPage: React.FC = () => {
   const {
     control,
     handleSubmit,
-    setValue,
     formState: { errors },
   } = useForm<LoginFormInputs>({
     defaultValues: {
@@ -56,12 +54,6 @@ export const AdminLoginPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleQuickFill = () => {
-    setValue('loginName', 'admin', { shouldValidate: true });
-    setValue('password', 'Admin@123456', { shouldValidate: true });
-    toast.info('Đã điền thông tin tài khoản quản trị');
   };
 
   return (
@@ -159,20 +151,6 @@ export const AdminLoginPage: React.FC = () => {
             {errors.password && (
               <p className="text-[11px] text-rose-500 font-medium m-0">{errors.password.message}</p>
             )}
-          </div>
-
-          {/* Quick Demo Credentials Box */}
-          <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between text-[11px]">
-            <div className="text-stone-500">
-              <span className="font-semibold text-stone-700">Tài khoản quản trị:</span> admin / Admin@123456
-            </div>
-            <button
-              type="button"
-              onClick={handleQuickFill}
-              className="text-[#2B5A50] hover:text-[#20453D] font-bold inline-flex items-center gap-1 hover:underline cursor-pointer"
-            >
-              <IconSparkles size={13} /> Điền nhanh
-            </button>
           </div>
 
           <Button

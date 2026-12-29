@@ -16,7 +16,7 @@ export const Header: React.FC = () => {
   const navigate = useNavigate();
   const { itemCount, subtotal } = useCart();
   const { wishlistIds } = useWishlist();
-  const { user, logout, isAdmin } = useAuth();
+  const { user, logout } = useAuth();
   const { categories } = useCategories();
   const { data: contactSettings } = usePublicContactSettings();
 
@@ -51,7 +51,6 @@ export const Header: React.FC = () => {
       ),
     },
     { type: "divider" },
-    ...(isAdmin ? [{ key: "admin", label: <Link to="/admin">Trang Quản Trị Hệ Thống</Link> }, { type: "divider" as const }] : []),
     { key: "orders", label: <Link to="/orders">Đơn hàng của tôi</Link> },
     {
       key: "wishlist",
@@ -63,7 +62,8 @@ export const Header: React.FC = () => {
     {
       key: "logout",
       danger: true,
-      label: <span onClick={logout}>Đăng xuất</span>,
+      label: "Đăng xuất",
+      onClick: () => logout(),
     },
   ] : [
     {
@@ -348,16 +348,6 @@ export const Header: React.FC = () => {
                   Đăng xuất
                 </button>
               </div>
-            )}
-            {isAdmin && (
-              <Link
-                to="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 rounded-lg text-brand-coral font-bold bg-brand-peach/20 flex items-center justify-between text-xs"
-              >
-                <span>Trang Quản Trị Hệ Thống</span>
-                <span>&rarr;</span>
-              </Link>
             )}
             <Link
               to="/orders"
