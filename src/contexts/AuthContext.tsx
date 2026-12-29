@@ -40,18 +40,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const initPromises: Promise<any>[] = [];
 
+    const isAuthError = (err: any) => err?.code === 401 || err?.code === 403;
+
     if (customerToken) {
       initPromises.push(
-        authService.getMe()
+        authService.getMe(customerToken)
           .then((fetchedUser) => {
             setUser(fetchedUser);
             storageService.saveUser(fetchedUser);
           })
-          .catch(() => {
-            localStorage.removeItem('luxdecor_access_token');
-            localStorage.removeItem('luxdecor_refresh_token');
-            storageService.saveUser(null);
-            setUser(null);
+          .catch((err) => {
+            if (isAuthError(err)) {
+              localStorage.removeItem('luxdecor_access_token');
+              localStorage.removeItem('luxdecor_refresh_token');
+              storageService.saveUser(null);
+              setUser(null);
+            }
           })
       );
     } else {
@@ -61,7 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     if (adminToken) {
       initPromises.push(
-        authService.getMe()
+        authService.getMe(adminToken)
           .then((fetchedUser) => {
             if (fetchedUser.role === 'admin') {
               setAdminUser(fetchedUser);
@@ -73,11 +77,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setAdminUser(null);
             }
           })
-          .catch(() => {
-            localStorage.removeItem('luxdecor_admin_token');
-            localStorage.removeItem('luxdecor_admin_refresh_token');
-            localStorage.removeItem('luxdecor_admin_user');
-            setAdminUser(null);
+          .catch((err) => {
+            if (isAuthError(err)) {
+              localStorage.removeItem('luxdecor_admin_token');
+              localStorage.removeItem('luxdecor_admin_refresh_token');
+              localStorage.removeItem('luxdecor_admin_user');
+              setAdminUser(null);
+            }
           })
       );
     } else {

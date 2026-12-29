@@ -9,14 +9,15 @@ const instanceBE = axios.create({
 
 instanceBE.interceptors.request.use(
   (config) => {
-    // Separate admin token from customer storefront token
-    const isAdminRequest = config.url?.includes('/admin') || window.location.pathname.startsWith('/admin');
-    const adminToken = localStorage.getItem('luxdecor_admin_token');
-    const customerToken = localStorage.getItem('luxdecor_access_token');
-    const token = isAdminRequest ? (adminToken || customerToken) : (customerToken || adminToken);
+    if (!config.headers.Authorization) {
+      const isAdminRequest = config.url?.includes('/admin') || window.location.pathname.startsWith('/admin');
+      const adminToken = localStorage.getItem('luxdecor_admin_token');
+      const customerToken = localStorage.getItem('luxdecor_access_token');
+      const token = isAdminRequest ? (adminToken || customerToken) : (customerToken || adminToken);
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },

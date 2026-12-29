@@ -45,8 +45,11 @@ export class AuthService {
     };
   }
 
-  async getMe(): Promise<User> {
-    const res = await instanceBE.get<any, ResponseAPI<any>>('/auth/me');
+  async getMe(token?: string): Promise<User> {
+    const res = await instanceBE.get<any, ResponseAPI<any>>(
+      '/auth/me',
+      token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
+    );
     const u = res.data;
     return {
       id: u._id || u.s_ID || u.id,
