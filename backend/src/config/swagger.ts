@@ -11,8 +11,12 @@ export const swaggerDocument = {
   },
   servers: [
     {
-      url: 'https://luxdecor.id.vn/api/v1',
-      description: 'Production Server (luxdecor.id.vn)',
+      url: '/api/v1',
+      description: 'Current Server (Same-Origin)',
+    },
+    {
+      url: 'https://www.luxdecor.id.vn/api/v1',
+      description: 'Production Server (www.luxdecor.id.vn)',
     },
     {
       url: 'https://furniture-web-3d1w.onrender.com/api/v1',
